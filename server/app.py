@@ -8,6 +8,7 @@ from websockets.exceptions import ConnectionClosedError
 import logging
 from typing import Dict, Any, List
 from sentence_transformers import SentenceTransformer
+  encoder = SentenceTransformer(EMBEDDING_MODEL)
 from pymilvus import connections, Collection
 
 # Config
@@ -74,7 +75,7 @@ def milvus_search(query: str, top_k: int = 5) -> Dict[str, Any]:
         collection.load()
 
         # Encoder (same model as pipeline)
-        encoder = SentenceTransformer(EMBEDDING_MODEL)
+    
         query_vec = encoder.encode(query).tolist()
 
         search_params = {"metric_type": "COSINE", "params": {"nprobe": 32}}
